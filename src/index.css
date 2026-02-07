@@ -1,0 +1,737 @@
+/* Google Fonts - Must be first */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Rose Day - Premium Romantic Design System
+   Elegant blush, rose, champagne palette with cinematic animations
+*/
+
+@layer base {
+  :root {
+    /* Cream & Blush Background Palette */
+    --background: 30 40% 98%;
+    --foreground: 350 30% 20%;
+
+    /* Card surfaces - soft cream */
+    --card: 30 30% 97%;
+    --card-foreground: 350 30% 20%;
+
+    --popover: 30 30% 97%;
+    --popover-foreground: 350 30% 20%;
+
+    /* Primary - Rose */
+    --primary: 350 70% 60%;
+    --primary-foreground: 30 40% 99%;
+
+    /* Secondary - Blush */
+    --secondary: 350 25% 92%;
+    --secondary-foreground: 350 40% 30%;
+
+    /* Muted - Soft Champagne */
+    --muted: 35 30% 94%;
+    --muted-foreground: 350 15% 50%;
+
+    /* Accent - Champagne Gold */
+    --accent: 38 50% 75%;
+    --accent-foreground: 350 35% 25%;
+
+    /* Destructive - Deep Rose */
+    --destructive: 350 65% 50%;
+    --destructive-foreground: 30 40% 99%;
+
+    --border: 350 20% 90%;
+    --input: 350 20% 90%;
+    --ring: 350 70% 60%;
+
+    --radius: 1rem;
+
+    /* Custom Rose Palette */
+    --rose-light: 350 80% 95%;
+    --rose-soft: 350 60% 85%;
+    --rose-medium: 350 65% 70%;
+    --rose-primary: 350 70% 60%;
+    --rose-deep: 350 50% 45%;
+    --champagne: 38 45% 82%;
+    --champagne-glow: 38 60% 88%;
+    --cream: 30 40% 98%;
+    --cream-warm: 35 35% 95%;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 30px -8px hsl(350 40% 50% / 0.15);
+    --shadow-glow: 0 0 40px -10px hsl(350 70% 60% / 0.3);
+    --shadow-petal: 0 8px 30px -12px hsl(350 50% 40% / 0.2);
+
+    /* Gradients */
+    --gradient-rose: linear-gradient(135deg, hsl(350 80% 95%) 0%, hsl(350 60% 90%) 50%, hsl(38 45% 92%) 100%);
+    --gradient-champagne: linear-gradient(180deg, hsl(38 45% 92%) 0%, hsl(30 40% 98%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(350 30% 20% / 0.3) 0%, hsl(350 30% 20% / 0.6) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 350 30% 8%;
+    --foreground: 350 20% 92%;
+    --card: 350 25% 12%;
+    --card-foreground: 350 20% 92%;
+    --popover: 350 25% 12%;
+    --popover-foreground: 350 20% 92%;
+    --primary: 350 65% 65%;
+    --primary-foreground: 350 30% 10%;
+    --secondary: 350 20% 18%;
+    --secondary-foreground: 350 20% 92%;
+    --muted: 350 20% 18%;
+    --muted-foreground: 350 15% 60%;
+    --accent: 38 40% 50%;
+    --accent-foreground: 350 20% 92%;
+    --destructive: 350 60% 45%;
+    --destructive-foreground: 350 20% 92%;
+    --border: 350 20% 20%;
+    --input: 350 20% 20%;
+    --ring: 350 65% 65%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+}
+
+@layer components {
+  /* Typography */
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Romantic Heading Styles - More Cinematic */
+  .heading-hero {
+    @apply font-display text-5xl md:text-7xl lg:text-[6.5rem] font-normal tracking-[-0.02em] leading-[1.05];
+    color: hsl(var(--foreground));
+  }
+
+  .heading-section {
+    @apply font-display text-4xl md:text-5xl lg:text-6xl font-normal tracking-[-0.015em] leading-[1.1];
+    color: hsl(var(--foreground));
+  }
+
+  .text-poetic {
+    @apply font-display text-2xl md:text-3xl lg:text-4xl font-normal italic leading-[1.4] tracking-[-0.01em];
+    color: hsl(var(--muted-foreground));
+  }
+
+  .text-whisper {
+    @apply font-body text-xs md:text-sm font-light tracking-[0.15em] uppercase;
+    color: hsl(var(--muted-foreground) / 0.7);
+  }
+
+  /* Premium Button Styles - More Refined */
+  .btn-rose {
+    @apply relative px-10 py-5 rounded-full font-body font-light text-sm tracking-[0.1em] uppercase;
+    @apply transition-all duration-700 ease-out;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 8px 40px -12px hsl(var(--primary) / 0.4);
+  }
+
+  .btn-rose:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 50px -12px hsl(var(--primary) / 0.5);
+  }
+
+  .btn-rose:active {
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply px-8 py-4 rounded-full font-body font-light text-xs tracking-[0.2em] uppercase;
+    @apply border transition-all duration-700 ease-out;
+    border-color: hsl(var(--foreground) / 0.15);
+    color: hsl(var(--muted-foreground));
+  }
+
+  .btn-ghost:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    color: hsl(var(--primary));
+  }
+
+  /* Glass Effect */
+  .glass {
+    background: hsl(var(--background) / 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* Subtle Glow */
+  .glow-soft {
+    box-shadow: 0 0 80px -20px hsl(var(--primary) / 0.3);
+  }
+
+  /* Story Section Styles */
+  .story-image {
+    @apply rounded-2xl shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)];
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .story-image:hover {
+    transform: scale(1.02);
+  }
+
+  .story-text {
+    @apply font-body text-lg md:text-xl leading-[1.7] md:leading-[1.8];
+    color: #3a3a3a;
+  }
+
+  .story-heading {
+    @apply font-display text-2xl md:text-3xl lg:text-4xl font-normal italic leading-[1.6] md:leading-[1.7] tracking-[-0.01em];
+    color: #2b2d42;
+  }
+}
+
+@layer utilities {
+  /* Cinematic Animations - Slower, More Elegant */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in-slow {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes float-gentle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes petal-fall {
+    0% {
+      transform: translateY(-10vh) rotate(0deg) translateX(0);
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(110vh) rotate(180deg) translateX(30px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes breathe {
+    0%, 100% {
+      opacity: 0.4;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes reveal {
+    0% { 
+      opacity: 0;
+      transform: scale(0.95);
+      filter: blur(20px);
+    }
+    100% { 
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-fade-in-slow {
+    animation: fade-in-slow 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-float-gentle {
+    animation: float-gentle 8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .animate-petal-fall {
+    animation: petal-fall linear forwards;
+  }
+
+  .animate-breathe {
+    animation: breathe 4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .animate-reveal {
+    animation: reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-600 { animation-delay: 0.6s; }
+  .delay-800 { animation-delay: 0.8s; }
+  .delay-1000 { animation-delay: 1s; }
+  .delay-1200 { animation-delay: 1.2s; }
+
+  /* Flower Animations */
+  @keyframes float-gentle-rose {
+    0%, 100% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0.5;
+    }
+    25% {
+      transform: translateY(-15px) translateX(10px) rotate(5deg);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translateY(-25px) translateX(-5px) rotate(-5deg);
+      opacity: 0.7;
+    }
+    75% {
+      transform: translateY(-15px) translateX(5px) rotate(3deg);
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes bloom {
+    0% {
+      transform: scale(0) rotate(0deg);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2) rotate(180deg);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1) rotate(360deg);
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes petal-drift {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translateY(-20px) translateX(15px) rotate(180deg);
+      opacity: 0.4;
+    }
+    100% {
+      transform: translateY(-40px) translateX(-10px) rotate(360deg);
+      opacity: 0.2;
+    }
+  }
+
+  .animate-float-rose {
+    animation: float-gentle-rose 12s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .animate-bloom {
+    animation: bloom 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-sparkle {
+    animation: sparkle 2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .animate-petal-drift {
+    animation: petal-drift 8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  /* Flower Styles */
+  .flower-rose,
+  .flower-cherry,
+  .flower-leaf {
+    filter: drop-shadow(0 2px 8px rgba(255, 155, 192, 0.2));
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flower-rose:hover,
+  .flower-cherry:hover,
+  .flower-leaf:hover {
+    filter: drop-shadow(0 4px 16px rgba(255, 155, 192, 0.4));
+  }
+
+  .petal-svg {
+    filter: blur(0.5px);
+  }
+
+  /* Premium Petal Styles */
+  .premium-petal {
+    will-change: transform, opacity;
+    transition: opacity 0.3s ease;
+  }
+
+  @keyframes petal-glow {
+    0%, 100% {
+      filter: drop-shadow(0 2px 4px rgba(255, 155, 192, 0.3));
+    }
+    50% {
+      filter: drop-shadow(0 3px 6px rgba(255, 155, 192, 0.5));
+    }
+  }
+
+  .premium-petal {
+    animation: petal-glow 3s ease-in-out infinite;
+  }
+
+  /* Premium Flower Styles */
+  .premium-flower {
+    filter: drop-shadow(0 4px 12px rgba(255, 155, 192, 0.15));
+    transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+    animation: flower-flow 8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .premium-flower:hover {
+    filter: drop-shadow(0 8px 24px rgba(255, 155, 192, 0.3));
+    animation-play-state: paused;
+  }
+
+  .premium-flower-container {
+    will-change: transform, opacity;
+  }
+
+  @keyframes flower-flow {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(8px, -12px) rotate(3deg);
+    }
+    50% {
+      transform: translate(-6px, -20px) rotate(-2deg);
+    }
+    75% {
+      transform: translate(5px, -8px) rotate(2deg);
+    }
+  }
+
+  /* Centerpiece Bloom */
+  .centerpiece-rose {
+    filter: blur(2px);
+    opacity: 0.12;
+    animation: centerpiece-float 15s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  @keyframes centerpiece-float {
+    0% {
+      transform: translateY(0) translateX(0) scale(1) rotate(0deg);
+      opacity: 0.12;
+    }
+    25% {
+      transform: translateY(-20px) translateX(10px) scale(1.03) rotate(3deg);
+      opacity: 0.14;
+    }
+    50% {
+      transform: translateY(-30px) translateX(-8px) scale(1.05) rotate(-2deg);
+      opacity: 0.15;
+    }
+    75% {
+      transform: translateY(-15px) translateX(5px) scale(1.02) rotate(2deg);
+      opacity: 0.13;
+    }
+    100% {
+      transform: translateY(0) translateX(0) scale(1) rotate(0deg);
+      opacity: 0.12;
+    }
+  }
+
+  /* Premium Flower Types */
+  .premium-rose {
+    filter: drop-shadow(0 4px 16px rgba(255, 107, 157, 0.2));
+  }
+
+  .premium-peony {
+    filter: drop-shadow(0 4px 16px rgba(255, 179, 217, 0.2));
+  }
+
+  .premium-lily {
+    filter: drop-shadow(0 4px 16px rgba(255, 245, 245, 0.15));
+  }
+
+  .premium-orchid {
+    filter: drop-shadow(0 4px 16px rgba(225, 190, 231, 0.2));
+  }
+
+  .premium-cherry {
+    filter: drop-shadow(0 4px 16px rgba(255, 179, 217, 0.2));
+  }
+
+  /* Scroll-triggered fade-in */
+  @keyframes flower-fade-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .flower-fade-in {
+    animation: flower-fade-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .premium-flower {
+      filter: drop-shadow(0 2px 8px rgba(255, 155, 192, 0.1));
+    }
+
+    .centerpiece-rose {
+      width: 300px;
+      height: 300px;
+    }
+  }
+
+  /* Wedding Floral Arrangements - Enhanced visibility */
+  .wedding-arch,
+  .wedding-garland,
+  .wedding-bouquet,
+  .wedding-corner {
+    filter: blur(1px);
+    will-change: transform, opacity;
+    transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wedding-floral-arrangement {
+    will-change: transform, opacity;
+  }
+
+  .wedding-floral-arrangement:hover {
+    filter: blur(0.5px);
+  }
+
+  @keyframes wedding-sway {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-8px) rotate(1deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(0deg);
+    }
+    75% {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+  }
+
+  .wedding-arch {
+    animation: wedding-sway 10s ease-in-out infinite;
+  }
+
+  .wedding-garland {
+    animation: wedding-sway 12s ease-in-out infinite;
+  }
+
+  .wedding-bouquet {
+    animation: wedding-sway 8s ease-in-out infinite;
+  }
+
+  /* Responsive adjustments for wedding florals */
+  @media (max-width: 768px) {
+    .wedding-arch,
+    .wedding-garland,
+    .wedding-bouquet {
+      opacity: 0.25 !important;
+    }
+
+    .wedding-corner {
+      opacity: 0.2 !important;
+    }
+  }
+
+  /* Ensure wedding florals are always visible */
+  .wedding-floral-arrangement {
+    mix-blend-mode: normal;
+  }
+
+  .wedding-arch,
+  .wedding-garland,
+  .wedding-bouquet,
+  .wedding-corner {
+    mix-blend-mode: normal;
+  }
+
+  /* Flower Shower Styles - Enhanced Luxury */
+  .shower-flower {
+    filter: drop-shadow(0 6px 20px rgba(255, 155, 192, 0.4));
+    will-change: transform, opacity;
+    transition: filter 0.4s ease;
+  }
+
+  .shower-flower-item {
+    will-change: transform, opacity;
+  }
+
+  .shower-flower-item:hover .shower-flower {
+    filter: drop-shadow(0 10px 30px rgba(255, 155, 192, 0.6));
+  }
+
+  .shower-rose {
+    filter: drop-shadow(0 6px 20px rgba(255, 107, 157, 0.45));
+  }
+
+  .shower-lily {
+    filter: drop-shadow(0 6px 20px rgba(255, 245, 245, 0.4));
+  }
+
+  .shower-peony {
+    filter: drop-shadow(0 6px 20px rgba(255, 179, 217, 0.45));
+  }
+
+  .shower-orchid {
+    filter: drop-shadow(0 6px 20px rgba(225, 190, 231, 0.45));
+  }
+
+  @keyframes shower-glow {
+    0%, 100% {
+      filter: drop-shadow(0 6px 20px rgba(255, 155, 192, 0.4));
+    }
+    50% {
+      filter: drop-shadow(0 8px 25px rgba(255, 155, 192, 0.6));
+    }
+  }
+
+  .shower-flower {
+    animation: shower-glow 5s ease-in-out infinite;
+  }
+
+  /* Enhanced hover swirl effect */
+  @keyframes shower-swirl {
+    0% {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(180deg) scale(1.2);
+    }
+    100% {
+      transform: rotate(360deg) scale(1);
+    }
+  }
+
+  .shower-flower-item:hover .shower-flower {
+    animation: shower-swirl 0.8s ease-in-out;
+  }
+
+  /* Responsive adjustments for flower shower */
+  @media (max-width: 768px) {
+    .shower-flower {
+      filter: drop-shadow(0 3px 10px rgba(255, 155, 192, 0.3));
+    }
+  }
+
+  /* Flower Burst Styles - Rose Reveal - Professional, Elegant, Luxury */
+  .burst-flower {
+    filter: drop-shadow(0 12px 35px rgba(255, 155, 192, 0.65));
+    will-change: transform, opacity;
+  }
+
+  .burst-flower-item {
+    will-change: transform, opacity;
+  }
+
+  .burst-rose {
+    filter: drop-shadow(0 12px 35px rgba(255, 107, 157, 0.7));
+  }
+
+  .burst-lily {
+    filter: drop-shadow(0 12px 35px rgba(255, 245, 245, 0.6));
+  }
+
+  .burst-peony {
+    filter: drop-shadow(0 12px 35px rgba(255, 179, 217, 0.7));
+  }
+
+  .burst-orchid {
+    filter: drop-shadow(0 12px 35px rgba(225, 190, 231, 0.7));
+  }
+
+  @keyframes burst-glow {
+    0%, 100% {
+      filter: drop-shadow(0 12px 35px rgba(255, 155, 192, 0.65));
+      opacity: 0.92;
+    }
+    50% {
+      filter: drop-shadow(0 18px 45px rgba(255, 155, 192, 0.85));
+      opacity: 1;
+    }
+  }
+
+  .burst-flower {
+    animation: burst-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes burst-explosion {
+    0% {
+      transform: scale(0) rotate(0deg);
+      opacity: 0;
+    }
+    40% {
+      transform: scale(1.3) rotate(180deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(360deg);
+      opacity: 0.9;
+    }
+  }
+
+  .burst-flower-item {
+    animation: burst-explosion 2.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+}
